@@ -1,93 +1,55 @@
-# Ranbeer Kamlapure — Portfolio
+# Ranbeer Kamlapure · Portfolio
 
-Personal portfolio of **Ranbeer Kamlapure**, a full-stack developer focused on backend systems, practical web applications, and clear engineering storytelling.
+[Live portfolio](https://ranbeer-portfolio.vercel.app/) · [Résumé](public/Ranbeer_Kamlapure_Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/ranbeer-kamlapure-77b514259/) · [Email](mailto:ranbeerk036@gmail.com)
 
-**Live portfolio:** [https://ranbeer-portfolio.vercel.app/](https://ranbeer-portfolio.vercel.app/)
+I’m a backend-focused full-stack developer based in Solapur, India. I study Electronics and Computer Engineering at Walchand Institute of Technology and expect to graduate in 2027.
 
----
+**Who can edit a listing or read a saved explanation?** In Orbit and Samjhao, I worked on enforcing those rules on the server, even when a request bypasses the interface.
 
-## CHROME / CONSCIOUSNESS
+## Selected projects
 
-The site is built around a single design idea: **CHROME / CONSCIOUSNESS** — polished technical surfaces with a deliberate narrative underneath.
-
-Sections follow a story arc rather than a generic template:
-
-| Section | Intent |
+| Orbit | Samjhao |
 | --- | --- |
-| Signal | Introduction and identity |
-| About | Background and focus |
-| Mind | How I learn and build |
-| Craft | Skills by how I use them |
-| Projects | Evidence through real work |
-| Evolution | Education, milestones, credentials |
-| Contact | Next conversation |
+| [![Orbit listings with category filters, property photos and prices](public/projects/orbit.webp)](https://ranbeer-portfolio.vercel.app/#orbit) | [![Samjhao home page showing a sample electricity bill explanation](public/projects/samjhao.webp)](https://ranbeer-portfolio.vercel.app/#samjhao) |
+| Renters can compare properties, prices and reviews. Express middleware checks that the person editing or deleting a listing owns it. | A photo of a bill or notice becomes a plain-language explanation in English, Hindi or Marathi. MongoDB queries limit each person’s history to their own documents. |
+| [Source](https://github.com/Ranbeerkamlapure/Orbit) · [Live demo](https://orbit-d5q8.onrender.com/listings) | [Source](https://github.com/Ranbeerkamlapure/Samjhao) · [Live demo](https://samjhao-five.vercel.app/) |
 
-The visual system stays near-black and minimal, with a subtle technical grid, charcoal grain, chrome accents, and restrained ice highlights.
+The [Projects section](https://ranbeer-portfolio.vercel.app/#proof) also includes [Quora REST API](https://github.com/Ranbeerkamlapure/Quora-rest-app) (source available), [Solace](https://github.com/Ranbeerkamlapure/solace-mental-health-chatbot) (student project) and [Lost & Found Portal](https://github.com/Ranbeerkamlapure/lost-found-portal) (runs locally).
 
----
+## How the portfolio works
 
-## Features
+I built the site with **React, JavaScript, Vite and Tailwind CSS v4**. It’s a single page with four navigation links and a black background, off-white type and deep violet accents.
 
-- Single-page React portfolio with section-based navigation
-- Boot loader into a staged hero entrance
-- GSAP ScrollTrigger storytelling across sections
-- Framer Motion hover and interaction feedback
-- Lenis smooth scrolling (respects reduced-motion preferences)
-- Lazy-loaded Three.js chrome accent in the hero
-- Anime.js-assisted headline reveal
-- Responsive layout for desktop and mobile
-- Content centralized in `src/data/content.js`
+- **Home** pairs a monochrome portrait with a short introduction, project links and a résumé download.
+- **About** groups my technical skills by category and links to my education, achievements and certifications.
+- **Projects** pairs each featured app with an expandable screenshot, the problem it solves and the engineering decisions behind it.
+- **Contact** includes a one-click email copy button and a back-to-top link. Try switching off the monitors on the pixel-art desk.
 
----
-
-## Tech stack
-
-- **Core:** Vite · React · JavaScript · Tailwind CSS v4
-- **Motion:** GSAP + ScrollTrigger · Framer Motion · Lenis · Anime.js
-- **3D:** Three.js · React Three Fiber · Drei
-- **UI:** Lucide React
-
----
-
-## Project structure
-
-```text
-src/
-  components/          # Shared UI (Nav, Loader, ChromeScene, …)
-  components/sections/ # Signal, About, Mind, Craft, Projects, Evolution, Contact
-  data/content.js      # Profile, skills, projects, education
-  hooks/               # Lenis, intro, scroll story, reduced motion
-  motion/              # Timeline helpers, tokens, text split utilities
-  App.jsx
-  index.css
-public/                # Images, favicon, llms.txt
-```
-
----
+The page uses native scrolling. GSAP handles the headline and section reveals. Visitors who prefer reduced motion can read the content immediately.
 
 ## Run locally
 
-Requirements: Node.js and npm.
+Use Node.js 22.12 or newer and npm. Clone the repository, install the locked dependencies and start Vite.
 
 ```bash
-npm install
+git clone https://github.com/Ranbeerkamlapure/ranbeer-portfolio.git
+cd ranbeer-portfolio
+npm ci
 npm run dev
 ```
 
-Dev server: [http://127.0.0.1:4327](http://127.0.0.1:4327)
+Open [localhost:4327](http://localhost:4327). The portfolio runs independently of the featured apps.
 
-```bash
-npm run build    # production build → dist/
-npm run preview  # preview build on port 4328
-```
+| Command | Purpose |
+| --- | --- |
+| `npm run lint` | Check the source with Oxlint. |
+| `npm run build` | Generate the production site in `dist/`. |
+| `npm run preview` | Serve the latest build at [localhost:4328](http://localhost:4328). |
 
----
+## Update the site
 
-## Author
+- Edit [content.js](src/data/content.js) for profile details, skills, projects and credentials.
+- Keep [project screenshots](public/projects/) and the [résumé PDF](public/Ranbeer_Kamlapure_Resume.pdf) in `public/`.
+- Change the page order in [App.jsx](src/App.jsx), the visual styles in [index.css](src/index.css) and the animations in [timelines.js](src/motion/timelines.js).
 
-**Ranbeer Kamlapure**  
-Full-Stack Developer · Backend-Focused
-
-- Portfolio: [ranbeer-portfolio.vercel.app](https://ranbeer-portfolio.vercel.app/)
-- GitHub: [github.com/Ranbeerkamlapure](https://github.com/Ranbeerkamlapure)
-- This repo: [ranbeer-portfolio](https://github.com/Ranbeerkamlapure/ranbeer-portfolio)
+Vercel builds the site from the repository root using `npm run build` and serves `dist/`. The [portfolio-v2 directory](portfolio-v2/README.md) contains an earlier design experiment with its own entry point.
