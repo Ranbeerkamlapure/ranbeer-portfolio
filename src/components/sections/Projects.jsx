@@ -1,138 +1,136 @@
-import { motion } from 'framer-motion'
-import { ExternalLink } from 'lucide-react'
+import { useRef } from 'react'
+import { ArrowUpRight, Maximize2, X } from 'lucide-react'
 import { projects } from '../../data/content'
 import { GitHubIcon } from '../Icons'
-import SectionHeading from '../SectionHeading'
-import { hoverSpring } from '../../motion/tokens'
+
+function ProjectLinks({ project }) {
+  const { title, github, demo } = project
+  return (
+    <div className="flex flex-wrap items-center gap-x-6">
+      <a href={github} target="_blank" rel="noreferrer" className="project-link" aria-label={`${title} on GitHub`}>
+        <GitHubIcon /> GitHub
+      </a>
+      {demo && (
+        <a href={demo} target="_blank" rel="noreferrer" className="project-link project-demo" aria-label={`${title} live demo`}>
+          Live demo <ArrowUpRight size={17} aria-hidden />
+        </a>
+      )}
+    </div>
+  )
+}
+
+function ProjectPreview({ project }) {
+  const dialog = useRef(null)
+  const { title, screenshot } = project
+  const image = (
+    <img
+      src={screenshot.src}
+      alt={screenshot.alt}
+      width={screenshot.width}
+      height={screenshot.height}
+      loading="lazy"
+      decoding="async"
+    />
+  )
+
+  return (
+    <div className="project-preview">
+      <button
+        type="button"
+        className="project-zoom"
+        aria-haspopup="dialog"
+        aria-label={`Enlarge ${title} screenshot`}
+        onClick={() => dialog.current.showModal()}
+      >
+        <span data-project-image className="block">{image}</span>
+        <span className="mt-4 flex items-center justify-between gap-2 text-sm text-silver">
+          {screenshot.caption}
+          <Maximize2 size={15} aria-hidden />
+        </span>
+      </button>
+      <dialog
+        ref={dialog}
+        className="project-dialog"
+        aria-label={`${title} screenshot`}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialog.current.close()
+        }}
+      >
+        <div className="flex items-center justify-between gap-3 py-2 pl-3 text-sm text-chrome">
+          {title} · {screenshot.caption}
+          <form method="dialog">
+            <button className="grid size-11 place-items-center hover:text-ice" aria-label="Close screenshot">
+              <X size={20} aria-hidden />
+            </button>
+          </form>
+        </div>
+        {image}
+      </dialog>
+    </div>
+  )
+}
+
+function FeaturedProject({ project, number }) {
+  return (
+    <article className="project-feature" aria-labelledby={project.id}>
+      <header className="project-heading">
+        <h3 id={project.id} className="flex items-center gap-4 font-display text-4xl tracking-[-0.05em] sm:text-5xl">
+          <span className="project-index" aria-hidden>{String(number).padStart(2, '0')}</span>
+          {project.title}
+        </h3>
+        <p className="mt-3 text-base text-chrome sm:text-lg">{project.role}</p>
+      </header>
+
+      <ProjectPreview project={project} />
+
+      <div className="project-copy">
+        <p className="leading-relaxed text-silver">{project.problem}</p>
+        <h4 className="mt-6 text-sm font-semibold text-soft">Engineering decisions</h4>
+        <ul className="mt-2 space-y-2 text-[15px] leading-relaxed text-silver">
+          {project.decisions.map((decision) => <li key={decision} className="project-decision">{decision}</li>)}
+        </ul>
+        <ul className="project-stack" aria-label="Technology stack">
+          {project.stack.map((tech) => <li key={tech}>{tech}</li>)}
+        </ul>
+        <ProjectLinks project={project} />
+      </div>
+    </article>
+  )
+}
 
 export default function Projects() {
+  const featured = projects.filter((project) => project.featured)
+  const others = projects.filter((project) => !project.featured)
+
   return (
-    <section
-      id="proof"
-      data-section
-      className="section-pad section-rule relative py-28 sm:py-36 lg:py-40"
-    >
-      <div className="mx-auto max-w-7xl">
-        <SectionHeading
-          eyebrow="The Proof"
-          title="Projects that show how I think in code."
-          subtitle="Accurate status only. Missing demos and repos are flagged — nothing invented."
-        />
+    <section id="proof" data-section aria-labelledby="projects-title" className="section-pad section-rule py-20 sm:py-28">
+      <div className="mx-auto max-w-6xl">
+        <header className="mb-10 sm:mb-14">
+          <span className="about-number" data-reveal-heading aria-hidden>03</span>
+          <h2 id="projects-title" className="section-title" data-reveal-heading data-split-title>
+            Selected projects
+          </h2>
+        </header>
 
-        <div className="mt-14 space-y-6">
-          {projects.map((project, index) => (
-            <motion.article
-              key={project.id}
-              data-project-card
-              whileHover={{
-                y: -6,
-                borderColor: 'rgba(165, 243, 252, 0.42)',
-                backgroundColor: 'rgba(16, 20, 27, 0.86)',
-                boxShadow: '0 12px 32px rgba(0, 0, 0, 0.24)',
-              }}
-              transition={hoverSpring}
-              className={`group relative grid gap-6 overflow-hidden border p-6 sm:p-8 lg:grid-cols-[auto_1fr_auto] lg:gap-10 ${project.featured ? 'border-ice/20 bg-graphite/55' : 'border-white/8 bg-graphite/40'}`}
-            >
-              <div
-                data-project-wash
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-ice/70 to-iris/50"
-                aria-hidden
-              />
-              <div
-                className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/6 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                aria-hidden
-              />
-
-              <div className="font-mono text-[11px] tabular-nums text-silver/50">
-                {String(index + 1).padStart(2, '0')}
-              </div>
-
-              <div data-project-content>
-                <div className="flex flex-wrap items-center gap-3">
-                  <h3
-                    data-project-title
-                    className="font-display text-2xl text-soft sm:text-3xl"
-                  >
-                    {project.title}
-                  </h3>
-                  <span className="border border-ice/25 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-ice/90">
-                    {project.status}
-                  </span>
-                </div>
-                <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.16em] text-silver/65">
-                  {project.role}
-                </p>
-                <p className="mt-4 max-w-3xl text-sm leading-relaxed text-silver sm:text-base">
-                  {project.summary}
-                </p>
-
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {project.stack.map((tech, i) => (
-                    <li
-                      key={tech}
-                      className="font-mono text-[11px] uppercase tracking-[0.12em] text-chrome/70"
-                    >
-                      {i > 0 && (
-                        <span className="mr-2 text-white/15" aria-hidden>
-                          /
-                        </span>
-                      )}
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-
-                <ul className="mt-5 space-y-1.5">
-                  {project.notes.map((note) => (
-                    <li key={note} className="text-sm text-silver/75">
-                      <span className="mr-2 text-ice/50" aria-hidden>
-                        —
-                      </span>
-                      {note}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div data-project-actions className="flex flex-row gap-3 lg:flex-col lg:items-end">
-                {project.github ? (
-                  <motion.a
-                    href={project.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    whileHover={{ y: -2, borderColor: 'rgba(165,243,252,0.55)', color: '#a5f3fc' }}
-                    whileTap={{ scale: 0.98 }}
-                    transition={hoverSpring}
-                    className="inline-flex items-center gap-2 border border-chrome/20 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-chrome focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ice"
-                  >
-                    <GitHubIcon size={14} /> Repo
-                  </motion.a>
-                ) : (
-                  <span className="inline-flex items-center gap-2 border border-dashed border-white/15 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-silver/45">
-                    Repo pending
-                  </span>
-                )}
-                {project.demo ? (
-                  <motion.a
-                    href={project.demo}
-                    target="_blank"
-                    rel="noreferrer"
-                    whileHover={{ y: -2, borderColor: 'rgba(165,243,252,0.55)', color: '#a5f3fc' }}
-                    whileTap={{ scale: 0.98 }}
-                    transition={hoverSpring}
-                    className="inline-flex items-center gap-2 border border-chrome/20 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-chrome focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ice"
-                  >
-                    <ExternalLink size={14} /> Demo
-                  </motion.a>
-                ) : (
-                  <span className="inline-flex items-center gap-2 border border-dashed border-white/15 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-silver/45">
-                    No live demo
-                  </span>
-                )}
-              </div>
-            </motion.article>
+        <div>
+          {featured.map((project, index) => (
+            <FeaturedProject key={project.id} project={project} number={index + 1} />
           ))}
         </div>
+
+        <h3 className="mt-16 mb-6 font-display text-2xl tracking-tight sm:text-3xl">Other projects</h3>
+        <ul className="divide-y divide-rule border-y border-rule">
+          {others.map((project) => (
+            <li key={project.id} className="grid items-center gap-3 py-5 lg:grid-cols-[14rem_1fr_13rem] lg:gap-8">
+              <div>
+                <h4 className="font-display text-xl tracking-tight">{project.title}</h4>
+                <p className="mt-1 font-mono text-xs text-silver">{project.status}</p>
+              </div>
+              <p className="text-[15px] leading-relaxed text-silver">{project.summary}</p>
+              <div className="lg:justify-self-end"><ProjectLinks project={project} /></div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

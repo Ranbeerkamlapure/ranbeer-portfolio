@@ -1,17 +1,13 @@
 import { useLayoutEffect } from 'react'
 import { playHeroIntro } from '../motion/timelines'
 
-export function useHeroIntro(ready, reducedMotion) {
+export function useHeroIntro(reducedMotion) {
   useLayoutEffect(() => {
-    if (!ready) return undefined
+    if (reducedMotion) return undefined
 
     const hero = document.getElementById('signal')
     if (!hero) return undefined
 
-    const tl = playHeroIntro(hero, { reducedMotion })
-
-    return () => {
-      tl?.kill()
-    }
-  }, [ready, reducedMotion])
+    return playHeroIntro(hero)
+  }, [reducedMotion])
 }

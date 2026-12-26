@@ -10,7 +10,7 @@ export default function Evolution() {
     >
       <div className="mx-auto max-w-7xl">
         <SectionHeading
-          eyebrow="The Evolution"
+          eyebrow="Education"
           title="Education and credentials."
           subtitle="Every step, every skill, part of the journey."
         />

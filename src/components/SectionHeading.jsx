@@ -4,7 +4,7 @@ export default function SectionHeading({ eyebrow, title, subtitle }) {
       {eyebrow && (
         <p
           data-reveal-heading
-          className="font-mono text-[11px] uppercase tracking-[0.28em] text-ice/80"
+          className="section-label font-mono text-[11px] uppercase tracking-[0.2em]"
         >
           {eyebrow}
         </p>
@@ -12,7 +12,7 @@ export default function SectionHeading({ eyebrow, title, subtitle }) {
       <h2
         data-reveal-heading
         data-split-title
-        className="mt-3 font-display text-3xl font-medium tracking-[-0.035em] text-soft text-balance sm:text-4xl lg:text-[2.85rem] lg:leading-[1.08]"
+        className="section-title mt-3"
       >
         {title}
       </h2>

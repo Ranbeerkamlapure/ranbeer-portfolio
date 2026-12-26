@@ -4,25 +4,21 @@ export const profile = {
   email: 'ranbeerk036@gmail.com',
   github: 'https://github.com/RanbeerKamlapure',
   linkedin: 'https://www.linkedin.com/in/ranbeer-kamlapure-77b514259/',
-  headline: 'Full-Stack Developer | Backend-Focused | Building Practical Web Applications',
+  headline: 'I build practical web applications as a backend-focused full-stack developer.',
   identity: 'Full-Stack Developer',
   secondary: 'Backend Development and Software Engineering',
   about: [
-    "I'm Ranbeer Kamlapure, an Electronics and Computer Engineering student at Walchand Institute of Technology, Solapur, graduating in 2027. I'm passionate about building practical software applications and understanding the engineering that powers them — from designing intuitive interfaces to developing backend systems and managing data.",
-    'My primary focus is full-stack development, with a strong interest in backend engineering. I work primarily with JavaScript, Node.js, Express.js, and MongoDB, building applications involving RESTful APIs, authentication, database design, and server-side logic.',
-    "Through projects like Orbit, a full-stack property listing platform, and Samjhao, an AI-powered multilingual document explainer, I've gained hands-on experience translating ideas into working applications and solving practical development challenges.",
-    "I'm continuously strengthening my problem-solving abilities, data structures and algorithms, and software engineering fundamentals. I enjoy learning by building, exploring how systems work, and developing solutions that are useful, reliable, and thoughtfully engineered.",
+    'I’m Ranbeer Kamlapure. I study Electronics and Computer Engineering at Walchand Institute of Technology, Solapur, and expect to graduate in 2027.',
+    'I like tracing what happens between a click in the browser and a change in the database. I build full-stack web apps with JavaScript, Node.js, Express.js and MongoDB, with a focus on REST APIs, authentication and database design.',
+    'Two projects shaped my interest in backend engineering. In Orbit, I learned how to limit edits to the owner of a property listing. In Samjhao, an AI app that explains documents in three languages, I learned how to keep each user’s history separate.',
   ],
   languages: ['English', 'Hindi', 'Marathi', 'Kannada'],
 }
 
 export const navLinks = [
-  { id: 'signal', label: 'Signal' },
+  { id: 'signal', label: 'Home' },
   { id: 'human', label: 'About' },
-  { id: 'mind', label: 'Mind' },
-  { id: 'craft', label: 'Craft' },
   { id: 'proof', label: 'Projects' },
-  { id: 'evolution', label: 'Evolution' },
   { id: 'contact', label: 'Contact' },
 ]
 
@@ -52,20 +48,11 @@ export const skillGroups = [
   },
   {
     label: 'Frontend',
-    items: ['HTML5', 'CSS3', 'JavaScript', 'React.js', 'Bootstrap', 'EJS'],
+    items: ['HTML5', 'CSS3', 'React.js', 'Bootstrap', 'EJS'],
   },
   {
     label: 'Backend',
-    items: [
-      'Node.js',
-      'Express.js',
-      'RESTful APIs',
-      'CRUD',
-      'MVC',
-      'Middleware',
-      'Centralized & async error handling',
-      'Server-side validation',
-    ],
+    items: ['Node.js', 'Express.js', 'RESTful APIs'],
   },
   {
     label: 'Databases',
@@ -81,93 +68,69 @@ export const projects = [
   {
     id: 'orbit',
     title: 'Orbit',
-    role: 'Full-Stack Property Listing Platform',
-    status: 'Live Demo',
-    priority: 1,
+    role: 'A full-stack property listing platform.',
     featured: true,
-    stack: [
-      'Node.js',
-      'Express.js',
-      'MongoDB Atlas',
-      'Mongoose',
-      'EJS',
-      'JavaScript',
-      'Passport.js',
-      'Bootstrap 5',
-      'HTML',
-      'CSS',
+    screenshot: {
+      src: '/projects/orbit.webp',
+      width: 1230,
+      height: 900,
+      caption: 'Property listings',
+      alt: 'Orbit’s category filters and six sample properties with photos and prices.',
+    },
+    problem:
+      'Renters need to compare photos, prices and reviews in one place. Hosts need to keep their listings up to date without giving other users permission to edit them.',
+    decisions: [
+      'I used Passport.js for sign-in and stored sessions in MongoDB to keep login state outside the Express process.',
+      'Express middleware checks ownership before a listing can be edited or deleted, even if a request skips the UI.',
     ],
-    summary:
-      'An Airbnb-inspired full-stack property rental platform for discovering properties, creating listings, uploading property images, and sharing reviews.',
-    notes: [
-      'Passport.js authentication supports signup, login, and logout; protected listing and review operations control who can manage content.',
-      'Users can create, edit, and delete listings, upload property images, and share reviews and ratings.',
-      'Includes MongoDB-backed session management and flash messages.',
-    ],
+    stack: ['Node.js', 'Express.js', 'MongoDB Atlas', 'Mongoose', 'Passport.js', 'EJS', 'Bootstrap 5', 'JavaScript', 'HTML', 'CSS'],
     github: 'https://github.com/Ranbeerkamlapure/Orbit',
-    demo: 'https://orbit-d5q8.onrender.com',
+    demo: 'https://orbit-d5q8.onrender.com/listings',
   },
   {
     id: 'samjhao',
     title: 'Samjhao',
-    role: 'AI-Powered Multilingual Document Explainer',
-    status: 'Live Demo',
-    priority: 2,
+    role: 'An AI document explainer in three languages.',
     featured: true,
-    stack: ['React.js', 'Node.js', 'Express.js', 'MongoDB Atlas', 'Gemini API', 'JWT', 'bcrypt.js'],
-    summary:
-      'Built a full-stack document intelligence application that converts complex bills, notices, and agreements into simplified, actionable explanations.',
-    notes: [
-      'Gemini multimodal AI analyzes PDFs and images, extracting summaries, financial amounts, important dates, action steps, and potential warnings.',
-      'Supports English, Hindi, and Marathi, with JWT authentication, bcrypt password hashing, and user-specific document history.',
-      'Protected REST APIs support document processing and history retrieval; the app uses MongoDB Atlas and Mongoose.',
+    screenshot: {
+      src: '/projects/samjhao.webp',
+      width: 1280,
+      height: 748,
+      caption: 'Document explainer home page',
+      alt: 'Samjhao’s home page with an example electricity bill summary, amount due and next step.',
+    },
+    problem:
+      'It’s easy to miss a deadline or a fee in unfamiliar paperwork. Samjhao turns a photo of a bill, notice or agreement into plain English, Hindi or Marathi.',
+    decisions: [
+      'Sharp resizes large photos before Gemini extracts amounts, dates, warnings and next steps.',
+      'MongoDB stores the explanation and document details without the uploaded photo. History queries use the signed-in user’s ID.',
     ],
+    stack: ['React', 'Node.js', 'Express.js', 'MongoDB Atlas', 'Gemini API', 'Sharp', 'JWT', 'bcrypt.js'],
     github: 'https://github.com/Ranbeerkamlapure/Samjhao',
     demo: 'https://samjhao-five.vercel.app/',
   },
   {
     id: 'quora',
     title: 'Quora REST API',
-    role: 'CRUD Application',
-    status: 'Available on GitHub',
-    priority: 3,
-    stack: ['Node.js', 'Express.js', 'EJS', 'UUID', 'Method-Override'],
-    summary:
-      'CRUD posts with REST routing, EJS views, and PATCH/DELETE support — a practical exercise in Express request lifecycle and view rendering.',
-    notes: [
-      'Known limitation: in-memory storage — posts are lost on server restart.',
-      'No verified live demo.',
-    ],
+    status: 'Source available',
+    summary: 'An Express and EJS app for creating, editing and deleting posts. Posts live in memory and reset when the server restarts.',
     github: 'https://github.com/Ranbeerkamlapure/Quora-rest-app',
     demo: null,
   },
   {
     id: 'solace',
     title: 'Solace',
-    role: 'AI Mental Wellness Support Chatbot',
-    status: 'WIP — status needs confirmation',
-    priority: 4,
-    stack: ['React', 'Vite', 'Python', 'FastAPI', 'MongoDB'],
-    summary:
-      'Supportive conversation experience only — not a psychologist, and not for diagnosis or prescription. Stack and features listed only as discussed; treat as work in progress until repo and demo are verified.',
-    notes: [
-      'Repository URL and live demo are not verified.',
-      'Do not overstate AI/retrieval capabilities beyond what is implemented.',
-    ],
+    status: 'Student project',
+    summary: 'A mental wellness app for supportive conversations, mood check-ins and private journaling.',
     github: 'https://github.com/Ranbeerkamlapure/solace-mental-health-chatbot',
-    demo: ' https://solace-mental-health-chatbot.vercel.app/',
+    demo: 'https://solace-mental-health-chatbot.vercel.app/',
   },
   {
     id: 'lost-found',
     title: 'Lost & Found Portal',
-    role: 'Campus utility concept',
-    status: 'Verify implementation',
-    priority: 5,
-    stack: ['Web'],
-    summary:
-      'Campus lost-and-found utility concept. Implementation completeness should be verified before treating this as a flagship project.',
-    notes: ['GitHub repository exists; depth of implementation not fully verified for this portfolio.'],
-    github: 'https://github.com/RanbeerKamlapure/lost-found-portal',
+    status: 'Runs locally',
+    summary: 'A campus portal for reporting lost or found items, browsing reports and removing resolved entries.',
+    github: 'https://github.com/Ranbeerkamlapure/lost-found-portal',
     demo: null,
   },
 ]
@@ -218,8 +181,7 @@ export const certifications = [
 ]
 
 export const interests = [
-  'DSA in Java — arrays/strings, patterns, LeetCode, Striver A–Z',
-  'Backend engineering — REST, Express, MongoDB/Mongoose, MVC, validation',
-  'Frontend — HTML/CSS/JS, React, Bootstrap, EJS',
-  'AI applications — Solace (verified tech only)',
+  'I practise data structures and algorithms in Java, working through arrays, strings and problem-solving patterns on LeetCode and Striver’s A–Z sheet.',
+  'I’m learning software engineering fundamentals by building CRUD features with Express and Mongoose. I use MVC, middleware, server-side validation and centralized error handling for asynchronous requests.',
+  'I also work on making interfaces easier to use with React and EJS, and explore AI applications through Solace.',
 ]

@@ -1,52 +1,38 @@
+import { ArrowDownRight, MapPin } from 'lucide-react'
 import { profile } from '../../data/content'
-import SectionHeading from '../SectionHeading'
 
 export default function About() {
+  const [intro, ...background] = profile.about
+
   return (
-    <section id="human" data-section className="section-pad section-rule relative py-28 sm:py-36 lg:py-40">
-      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:items-start">
-        <div className="relative" data-portrait>
-          <div className="portrait-print relative overflow-hidden bg-graphite chrome-panel">
-            <picture>
-              <source
-                type="image/webp"
-                srcSet="/ranbeer-portrait-sm.webp 480w, /ranbeer-portrait.webp 960w"
-                sizes="(max-width: 1024px) 90vw, 420px"
-              />
-              <img
-                src="/ranbeer-portrait.jpg"
-                alt="Ranbeer Kamlapure, outdoor waist-up portrait in a white shirt"
-                width={960}
-                height={1280}
-                className="aspect-[3/4] w-full object-cover object-[50%_18%] opacity-95 will-change-transform"
-                loading="eager"
-                decoding="async"
-                fetchPriority="high"
-              />
-            </picture>
-            <div data-halftone className="portrait-halftone" />
-            <div
-              className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10"
-              aria-hidden
-            />
-          </div>
-          <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.2em] text-silver/60">
+    <section id="human" data-section aria-labelledby="about-title" className="section-pad section-rule pt-20 sm:pt-28">
+      <div className="about-spread pb-12 sm:pb-16">
+        <header>
+          <span className="about-number" data-reveal-heading aria-hidden>01</span>
+          <h2 id="about-title" className="section-title" data-reveal-heading data-split-title>
+            About me
+          </h2>
+          <p data-reveal-heading className="mt-3 flex items-center gap-2 text-sm text-silver">
+            <MapPin size={15} aria-hidden />
             {profile.location}
           </p>
-        </div>
+        </header>
 
-        <div>
-          <SectionHeading
-            eyebrow="The Human"
-            title="Student Engineer. Full-Stack Developer. Problem Solver."
-          />
-          <div className="mt-8 space-y-5 text-base leading-relaxed text-silver sm:text-lg">
-            {profile.about.map((para) => (
-              <p key={para.slice(0, 32)} data-reveal>
-                {para}
-              </p>
-            ))}
-          </div>
+        <div className="space-y-5 text-base leading-relaxed text-silver sm:text-lg">
+          <p data-reveal className="font-display text-xl leading-snug tracking-tight text-balance text-soft sm:text-2xl">
+            {intro}
+          </p>
+          {background.map((para) => (
+            <p key={para} data-reveal>{para}</p>
+          ))}
+          <a
+            href="#evolution"
+            data-reveal
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-chrome underline decoration-electric underline-offset-8 transition-colors hover:text-ice focus-visible:text-ice motion-reduce:transition-none"
+          >
+            Education, achievements &amp; certifications
+            <ArrowDownRight size={16} className="shrink-0 text-iris" aria-hidden />
+          </a>
         </div>
       </div>
     </section>

@@ -1,7 +1,9 @@
+import { Database, Network } from 'lucide-react'
+
 /**
  * Official brand icons for listed skills.
  * Devicon originals (local) + Simple Icons where Devicon lacks a mark.
- * Abstract concepts without an official logo render no icon.
+ * Generic symbols represent REST APIs and SQL.
  */
 
 const ICONS = {
@@ -24,23 +26,22 @@ const ICONS = {
   'VS Code': { src: '/icons/skills/vscode.svg', label: 'VS Code' },
 }
 
-export function hasSkillIcon(name) {
-  return Boolean(ICONS[name])
-}
-
 export default function SkillIcon({ name, size = 16 }) {
+  if (name === 'SQL') return <Database size={size} aria-hidden />
+  if (name === 'RESTful APIs') return <Network size={size} aria-hidden />
+
   const icon = ICONS[name]
   if (!icon) return null
 
   return (
     <img
       src={icon.src}
+      data-skill={icon.label}
       alt=""
       width={size}
       height={size}
       decoding="async"
-      className="skill-icon shrink-0 transition-transform duration-200 group-hover:scale-105"
-      style={{ width: size, height: size }}
+      className="skill-icon shrink-0"
       aria-hidden
     />
   )

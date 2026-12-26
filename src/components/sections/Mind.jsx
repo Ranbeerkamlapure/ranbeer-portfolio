@@ -1,5 +1,4 @@
 import { mindPoints } from '../../data/content'
-import NetworkField from '../NetworkField'
 import SectionHeading from '../SectionHeading'
 
 export default function Mind() {
@@ -7,10 +6,9 @@ export default function Mind() {
     <section
       id="mind"
       data-section
-      className="section-pad section-rule relative overflow-hidden py-28 sm:py-36 lg:py-40"
+      className="section-pad section-rule overflow-hidden bg-void py-28 sm:py-36 lg:py-40"
     >
-      <NetworkField />
-      <div className="relative z-10 mx-auto max-w-7xl">
+      <div className="mx-auto max-w-7xl">
         <SectionHeading
           eyebrow="The Mind"
           title="How I learn and build."
@@ -22,7 +20,7 @@ export default function Mind() {
             <li
               key={point.title}
               data-reveal-block
-              className="border border-white/8 bg-graphite/55 p-6 backdrop-blur-[2px] sm:p-7"
+              className="border border-white/8 bg-graphite/55 p-6 sm:p-7"
             >
               <span className="font-mono text-[11px] tabular-nums text-ice/70">
                 {String(index + 1).padStart(2, '0')}

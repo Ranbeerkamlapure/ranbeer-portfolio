@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { profile } from '../data/content'
 import { playLoaderTimeline } from '../motion/timelines'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 
@@ -59,7 +60,7 @@ export default function Loader({ onDone, active = true }) {
           ref={labelRef}
           className="font-mono text-[11px] uppercase tracking-[0.28em] text-silver/80"
         >
-          Establishing signal
+          Loading portfolio
         </p>
         <div className="mt-6 h-px w-full overflow-hidden bg-slate">
           <div
@@ -72,7 +73,7 @@ export default function Loader({ onDone, active = true }) {
             ref={themeRef}
             className="font-mono text-xs text-silver/70"
           >
-            CHROME / CONSCIOUSNESS
+            {profile.name}
           </span>
           <span className="font-mono text-sm tabular-nums text-chrome">
             <span ref={percentRef}>0</span>%
