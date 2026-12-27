@@ -82,7 +82,7 @@ export default function Nav() {
       )}
       <nav
         aria-label="Primary"
-        className="section-pad relative mx-auto flex h-16 max-w-7xl items-center justify-between lg:h-[4.5rem]"
+        className="section-pad relative mx-auto flex h-(--header-height) max-w-7xl items-center justify-between"
         onKeyDown={(event) => {
           if (open && event.key === 'Escape') {
             setOpen(false)
@@ -115,9 +115,9 @@ export default function Nav() {
         </button>
         <div
           id="nav-links"
-          className={`absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-y border-rule bg-graphite px-5 pb-6 sm:px-8 lg:contents ${open ? 'block' : 'hidden'}`}
+          className={`absolute inset-x-0 top-full max-h-[calc(100dvh-var(--header-height))] overflow-y-auto overscroll-contain border-y border-rule bg-graphite px-5 pb-6 sm:px-8 lg:contents ${open ? 'block' : 'hidden'}`}
         >
-          <ul className="lg:absolute lg:top-0 lg:left-1/2 lg:flex lg:h-full lg:-translate-x-1/2 lg:gap-10">
+          <ul className="lg:absolute lg:top-0 lg:left-1/2 lg:flex lg:h-full lg:-translate-x-1/2 lg:gap-6 xl:gap-10">
             {navLinks.map(({ id, label }) => (
               <li key={id}>
                 <a

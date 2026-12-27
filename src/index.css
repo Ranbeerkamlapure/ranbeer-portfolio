@@ -44,8 +44,13 @@
 
 @layer base {
   html {
+    --header-height: 4rem;
     scroll-behavior: auto;
     background-color: var(--color-void);
+  }
+
+  @media (min-width: 64rem) {
+    html { --header-height: 4.5rem; }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -71,7 +76,7 @@
 
   /* Keep section titles clear of the fixed header on anchor / nav scroll */
   main > section[id] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: var(--header-height);
   }
 
   ::selection {
@@ -118,8 +123,6 @@
   }
 
   #contact {
-    --header-height: 4rem;
-    scroll-margin-top: var(--header-height);
     overflow: clip;
   }
 
@@ -237,10 +240,6 @@
     .contact-meta a {
       grid-area: auto;
     }
-  }
-
-  @media (min-width: 64rem) {
-    #contact { --header-height: 4.5rem; }
   }
 
   @media (prefers-reduced-motion: no-preference) {

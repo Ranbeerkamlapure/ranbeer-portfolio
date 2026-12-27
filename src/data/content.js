@@ -18,7 +18,9 @@ export const profile = {
 export const navLinks = [
   { id: 'signal', label: 'Home' },
   { id: 'human', label: 'About' },
+  { id: 'craft', label: 'Skills' },
   { id: 'proof', label: 'Projects' },
+  { id: 'evolution', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ]
 
